@@ -1,0 +1,22 @@
+
+
+const registerValidation = (req, res, next) => {
+   const { username, email, password } = req.body;
+
+
+   if (!username || !password || !email) {
+       return res.status(400).json({ error: "Kullanici adi, sifre ve email alanlari bos birakilamaz" });
+   }
+
+
+   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+   if (!emailRegex.test(email)) {
+       return res.status(400).json({ error: "Geçersiz email formatı." });
+   }
+
+
+   next();
+}
+
+
+module.exports = registerValidation;
